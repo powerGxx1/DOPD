@@ -1,0 +1,21 @@
+model:
+  student_name: Qwen/Qwen2.5-0.5B
+  torch_dtype: bfloat16
+  attn_implementation: sdpa
+  gradient_checkpointing: true
+  use_lora: true
+
+data:
+  train_datasets: [gsm8k]
+  eval_datasets: [gsm8k]
+  max_train_samples: 1000
+  max_eval_samples: 256
+  seed: 42
+
+train:
+  output_dir: outputs/sft_gsm8k
+  mode: sft
+  batch_size: 1
+  max_steps: 100
+  learning_rate: 1.0e-5
+  empty_cache_every: 1

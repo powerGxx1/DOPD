@@ -1,0 +1,31 @@
+model:
+  teacher_name: Qwen/Qwen2.5-Math-1.5B-Instruct
+  student_name: Qwen/Qwen2.5-0.5B
+  torch_dtype: bfloat16
+  attn_implementation: sdpa
+  gradient_checkpointing: true
+  use_lora: true
+
+data:
+  train_datasets: [gsm8k]
+  eval_datasets: [gsm8k]
+  max_train_samples: 1000
+  max_eval_samples: 256
+  seed: 42
+
+distill:
+  method: vanilla_opd
+  temperature: 1.0
+  reward_mode: none
+  normalize_by: token
+
+train:
+  output_dir: outputs/vanilla_opd_gsm8k
+  mode: vanilla_opd
+  batch_size: 1
+  num_generations: 4
+  rollout_chunk_size: 1
+  logit_chunk_size: 1
+  max_steps: 100
+  learning_rate: 1.0e-5
+  empty_cache_every: 1

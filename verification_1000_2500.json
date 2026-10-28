@@ -1,0 +1,19 @@
+{
+  "source_url": "https://codeload.github.com/powerGxx1/DOPD/zip/refs/heads/main",
+  "source_commit": "b30257a780f98db3fac3c45074145021fc2fbbba",
+  "checks": [
+    "All repository shell scripts passed bash -n",
+    "All Python files parsed without syntax errors",
+    "All checked-in YAML configurations parsed",
+    "Manifest dry run: exactly 1000/2500 x 3 seeds, plus one evaluation manifest",
+    "single main dry run: 36 unique valid configurations, sizes=[1000, 2500]",
+    "four main dry run: 36 unique valid configurations, sizes=[1000, 2500]",
+    "override main dry run: 18 unique valid configurations, sizes=[2500]",
+    "Upstream diff limited to README.md and shared size defaults"
+  ],
+  "changed_upstream_files": [
+    "README.md",
+    "scripts/full_experiment/common.sh"
+  ],
+  "limitations": "No model download, training, GPU evaluation or full dependency-based pytest suite was run. Dry runs replaced Python training invocations with a recorder; shell configuration generation itself ran unchanged."
+}
